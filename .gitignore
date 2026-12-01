@@ -420,3 +420,6 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+# Shared CI helper scripts checked out by the smoke jobs
+.ci-shared/

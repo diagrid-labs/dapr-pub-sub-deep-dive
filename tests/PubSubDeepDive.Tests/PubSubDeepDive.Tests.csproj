@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NSubstitute" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="xunit.v3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Demo1-Declarative\ReceiverService\ReceiverService.csproj" Aliases="Demo1Receiver" />
+    <ProjectReference Include="..\..\Demo1-Declarative\SenderService\SenderService.csproj" Aliases="Demo1Sender" />
+    <ProjectReference Include="..\..\Demo2-Programmatic\ReceiverService\ReceiverService.csproj" Aliases="Demo2Receiver" />
+    <ProjectReference Include="..\..\Demo2-Programmatic\SenderService\SenderService.csproj" Aliases="Demo2Sender" />
+    <ProjectReference Include="..\..\Demo3-Streaming\ReceiverService\ReceiverService.csproj" Aliases="Demo3Receiver" />
+    <ProjectReference Include="..\..\Demo3-Streaming\SenderService\SenderService.csproj" Aliases="Demo3Sender" />
+    <ProjectReference Include="..\..\Demo4-Bulk\ReceiverService1\ReceiverService1.csproj" Aliases="Demo4Receiver1" />
+    <ProjectReference Include="..\..\Demo4-Bulk\ReceiverService2\ReceiverService2.csproj" Aliases="Demo4Receiver2" />
+    <ProjectReference Include="..\..\Demo4-Bulk\SenderService\SenderService.csproj" Aliases="Demo4Sender" />
+    <ProjectReference Include="..\..\Demo5-CloudEvents\ReceiverService\ReceiverService.csproj" Aliases="Demo5Receiver" />
+    <ProjectReference Include="..\..\Demo5-CloudEvents\SenderService\SenderService.csproj" Aliases="Demo5Sender" />
+    <ProjectReference Include="..\..\Demo6-Routing\ReceiverService1\ReceiverService1.csproj" Aliases="Demo6Receiver1" />
+    <ProjectReference Include="..\..\Demo6-Routing\ReceiverService2\ReceiverService2.csproj" Aliases="Demo6Receiver2" />
+    <ProjectReference Include="..\..\Demo6-Routing\SenderService\SenderService.csproj" Aliases="Demo6Sender" />
+    <ProjectReference Include="..\..\Demo7-Resiliency\DeadLetterService\DeadLetterService.csproj" Aliases="Demo7DeadLetter" />
+    <ProjectReference Include="..\..\Demo7-Resiliency\ReceiverService\ReceiverService.csproj" Aliases="Demo7Receiver" />
+    <ProjectReference Include="..\..\Demo7-Resiliency\SenderService\SenderService.csproj" Aliases="Demo7Sender" />
+    <ProjectReference Include="..\..\Demo8-Outbox\ReceiverService\ReceiverService.csproj" Aliases="Demo8Receiver" />
+    <ProjectReference Include="..\..\Demo8-Outbox\SenderService\SenderService.csproj" Aliases="Demo8Sender" />
+  </ItemGroup>
+
+</Project>

@@ -3,9 +3,10 @@
 {
 	"name": "C# (.NET)",
 	// Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
-	"image": "mcr.microsoft.com/devcontainers/dotnet:1-9.0-bookworm",
+	"image": "mcr.microsoft.com/devcontainers/dotnet:10.0",
 	"features": {
-		"ghcr.io/devcontainers/features/docker-in-docker:2": {}
+		"ghcr.io/devcontainers/features/docker-in-docker:2": {},
+		"ghcr.io/dapr/cli/dapr-cli:0": {}
 	},
 	"customizations": {
 		"vscode": {
@@ -30,7 +31,7 @@
 	// }
 
 	// Use 'postCreateCommand' to run commands after the container is created.
-	"postCreateCommand": "bash .devcontainer/post-install.sh"
+	"postCreateCommand": "dapr init --runtime-version 1.19.2 && bash .devcontainer/post-install.sh"
 
 	// Configure tool-specific properties.
 	// "customizations": {},
