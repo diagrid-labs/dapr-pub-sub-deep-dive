@@ -1,0 +1,49 @@
+# Calls the shared reusable workflows in diagrid-labs/.github (see ci/README.md there).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * 1" # Mondays 06:17 UTC
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: diagrid-labs/.github/.github/workflows/dotnet-build-test.yml@v1
+    with:
+      build-targets: |
+        dapr-pub-sub-deep-dive.sln
+      test-projects: |
+        tests/PubSubDeepDive.Tests/PubSubDeepDive.Tests.csproj
+
+  smoke:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        demo:
+          - Demo1-Declarative
+          - Demo2-Programmatic
+          - Demo3-Streaming
+          - Demo4-Bulk
+          - Demo5-CloudEvents
+          - Demo6-Routing
+          - Demo7-Resiliency
+          - Demo8-Outbox
+    name: smoke (${{ matrix.demo }})
+    uses: diagrid-labs/.github/.github/workflows/dapr-smoke.yml@v1
+    with:
+      smoke-command: ci/smoke-demo.sh ${{ matrix.demo }}
+      dapr-runtime-version: "1.19.2"
+
+  notify:
+    needs: [build, smoke]
+    if: failure() && github.event_name == 'schedule'
+    permissions:
+      issues: write
+    uses: diagrid-labs/.github/.github/workflows/notify-scheduled-failure.yml@v1
