@@ -71,7 +71,7 @@ public sealed class Demo6RoutingTests
         Assert.Equal(PubSub, subscription.GetProperty("pubsubName").GetString());
         Assert.Equal(Topic, subscription.GetProperty("topic").GetString());
         var rules = subscription.GetProperty("routes").GetProperty("rules").EnumerateArray()
-            .Select(r => (Match: r.GetProperty("match").GetString(), Path: r.GetProperty("path").GetString()))
+            .Select(r => (Match: r.GetProperty("match").GetString()!, Path: r.GetProperty("path").GetString()!))
             .ToList();
         Assert.Equal(
             new[]
