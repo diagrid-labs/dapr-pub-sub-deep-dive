@@ -1,0 +1,22 @@
+<Project>
+
+  <!--
+    The demo apps are executables that all share the file names ReceiverService.dll and
+    SenderService.dll. The test project references all of them, so give each demo app a
+    unique assembly name (for example Demo1-Declarative.ReceiverService) and let the test
+    project see its internals (the top-level Program class and the TinyMessage record).
+    This leaves the demo project files, which DemoTime scenes point at, untouched.
+  -->
+  <PropertyGroup>
+    <RelativeProjectDir>$([MSBuild]::MakeRelative('$(MSBuildThisFileDirectory)', '$(MSBuildProjectDirectory)'))</RelativeProjectDir>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="$(RelativeProjectDir.StartsWith('Demo'))">
+    <AssemblyName>$(RelativeProjectDir.Replace('/', '.').Replace('\', '.'))</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup Condition="$(RelativeProjectDir.StartsWith('Demo'))">
+    <InternalsVisibleTo Include="PubSubDeepDive.Tests" />
+  </ItemGroup>
+
+</Project>
