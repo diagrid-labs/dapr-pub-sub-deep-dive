@@ -893,7 +893,7 @@
         {
           "action": "executeTerminalCommand",
           "terminalId": "postgresql",
-          "command": "docker run -it --rm --name postgresql -e POSTGRES_PASSWORD=postgres123 -p 5432:5432 postgres"
+          "command": "docker run -it --rm --name postgresql -e POSTGRES_PASSWORD=postgres123 -p 5432:5432 postgres:17.6"
         }
       ]
     },
@@ -956,7 +956,7 @@
         },
         {
           "action": "focusTerminal",
-          "terminalId": "postgres"
+          "terminalId": "postgresql"
         },
         {
           "action": "sendKeybinding",
